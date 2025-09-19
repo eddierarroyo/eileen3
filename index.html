@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rosa Virtual para Amiga</title>
+<style>
+  :root {
+    --bg-light: #fff0f2;
+    --bg-dark: #ffe6e9;
+    --accent: #e11d48;
+    --text-color: #3b0a0a;
+  }
+
+  body, html {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(180deg, var(--bg-light), var(--bg-dark));
+  }
+
+   .stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    padding: 10px;
+    width: 95%;
+    max-width: 400px;
+  }
+
+  .hint {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: bold;
+    color: var(--accent);
+    text-align: center;
+    font-size: 16px;
+  }
+
+  .pulse-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--accent);
+    animation: ping 1.5s infinite;
+  }
+
+  @keyframes ping {
+    0% { transform: scale(1); opacity: 1; }
+    70% { transform: scale(2); opacity: 0; }
+    100% { opacity: 0; }
+  }
+
+  .rose-wrap {
+    width: 100%;
+    max-width: 400px;
+    aspect-ratio: 1/1;
+    position: relative;
+    cursor: pointer;
+  }
+
+  svg.rose {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: transform 0.3s ease;
+  }
+
+  svg.rose:hover {
+    transform: scale(1.05) rotate(-1deg);
+  }
+
+  .message-box {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    background: rgba(255,230,233,0.95);
+    border: 2px solid var(--accent);
+    border-radius: 12px;
+    padding: 15px;
+    max-width: 350px;
+    gap: 10px;
+
+    font-family: 'Dancing Script', cursive; /* letra cursiva bonita */
+  font-weight: 400;
+  color: #3b0a0a;
+  }
+
+  .message-box.show {
+    display: flex;
+    animation: fadeIn 0.5s ease forwards;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px);}
+    to { opacity: 1; transform: translateY(0);}
+  }
+
+  .message-box h2 {
+    margin: 0;
+    font-size: 18px;
+    color: var(--accent);
+  }
+
+  .message-box img {
+    max-width: 60%; /* antes estaba 90%, ahora es más pequeña */
+    height: auto;   /* mantiene proporción */
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    display: block;
+    margin: 12px auto; /* centra la imagen horizontalmente */
+}
+
+
+  @media (max-width:480px){
+    .hint { font-size: 14px; }
+    .message-box h2 { font-size: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="stage">
+  <div class="hint"><div class="pulse-dot"></div><div>Haz clic en la rosa 🌹</div></div>
+
+  <div class="rose-wrap">
+    <!-- Rosa SVG -->
+    <svg class="rose" id="rose" viewBox="0 0 200 200">
+      <defs>
+        <radialGradient id="gradPetal" cx="50%" cy="50%">
+          <stop offset="0%" stop-color="#ff4d4d"/>
+          <stop offset="100%" stop-color="#a80000"/>
+        </radialGradient>
+        <linearGradient id="gradStem" x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0%" stop-color="#2e7d32"/>
+          <stop offset="100%" stop-color="#145214"/>
+        </linearGradient>
+      </defs>
+
+      <!-- Tallo -->
+      <path d="M100 160 C100 140 95 90 100 50" stroke="url(#gradStem)" stroke-width="6" fill="none"/>
+
+      <!-- Pétalos -->
+      <g transform="translate(100,60)">
+        <path d="M0,0 C10,-15 25,-25 20,-40 C15,-50 0,-45 -10,-40 C-20,-30 -15,-15 0,0 Z" fill="url(#gradPetal)" />
+        <path d="M0,0 C12,-10 28,-20 22,-35 C18,-45 0,-42 -12,-35 C-22,-25 -18,-10 0,0 Z" fill="url(#gradPetal)" opacity="0.8"/>
+        <path d="M0,0 C8,-12 22,-18 18,-30 C14,-38 0,-35 -8,-30 C-18,-20 -12,-8 0,0 Z" fill="url(#gradPetal)" opacity="0.6"/>
+      </g>
+
+      <!-- Centro de la rosa -->
+      <circle cx="100" cy="60" r="5" fill="#800000"/>
+    </svg>
+
+    <!-- Mensaje y foto -->
+    <div class="message-box" id="messageBox">
+      <h2>Para mi querida amiga 💖</h2>
+      <p> tu amistad es una curita a mi corazón , gracias por tanto.❤🌹</p>
+      <img src="jpg/eileen.jpg" alt="Foto de recuerdo">
+    </div>
+  </div>
+</div>
+
+<script>
+  const rose = document.getElementById('rose');
+  const messageBox = document.getElementById('messageBox');
+
+  rose.addEventListener('click', () => {
+    messageBox.classList.toggle('show');
+  });
+
+  // Accesibilidad
+  rose.setAttribute('tabindex','0');
+  rose.addEventListener('keydown', e => {
+    if(e.key === 'Enter' || e.key === ' '){
+      e.preventDefault();
+      rose.click();
+    }
+  });
+</script>
+
+</body>
+</html>
